@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henry Monetary Financial Institution</title>
+    <meta name="description" content="Henry Monetary - Advanced financial research institution specializing in monetary policy, cryptocurrency markets, and quantitative analysis. Live trading charts, research publications, and expert insights.">
+    <style>
+        :root {
+            --bg: #fafaf8;
+            --surface: #ffffff;
+            --surface-alt: #f5f4f1;
+            --text: #1a1d24;
+            --text-secondary: #5a5f6b;
+            --text-muted: #8b8f98;
+            --border: #e5e4e0;
+            --border-light: #f0efe9;
+            --accent: #c9a84c;
+            --accent-dark: #a88a35;
+            --accent-light: #f5ecd7;
+            --navy: #1a2740;
+            --navy-light: #243450;
+            --teal: #2d7d6f;
+            --teal-light: #e8f5f2;
+            --red: #c0392b;
+            --green: #27ae60;
+            --green-light: #eafaf1;
+            --red-light: #fdedec;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.12);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-display: Georgia, 'Times New Roman', serif;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --nav-height: 70px;
+            --max-width: 1280px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #111418;
+            --surface: #1a1e24;
+            --surface-alt: #1f232b;
+            --text: #e8e8e6;
+            --text-secondary: #b5b8c0;
+            --text-muted: #787c85;
+            --border: #2a2d35;
+            --border-light: #22252d;
+            --accent: #d4b55c;
+            --accent-dark: #b8942f;
+            --accent-light: #2a2418;
+            --navy: #1e2d48;
+            --navy-light: #263a5c;
+            --teal-light: #1a2d28;
+            --green-light: #1a2d20;
+            --red-light: #2d1a1a;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ── NAVIGATION ── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            transition: background var(--transition), border var(--transition), box-shadow var(--transition);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+        [data-theme="dark"] .nav {
+            background: rgba(26, 30, 36, 0.88);
+        }
+        .nav.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+        [data-theme="dark"] .nav-brand {
+            color: #e0d8c0;
+        }
+        .nav-brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--navy);
+            background: var(--accent-light);
+        }
+        [data-theme="dark"] .nav-links a:hover,
+        [data-theme="dark"] .nav-links a.active {
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+            font-family: var(--font);
+        }
+        .btn-primary {
+            background: var(--navy);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+            background: var(--accent-light);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #1a1d24;
+            font-weight: 700;
+        }
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-sm {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.78rem;
+        }
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            color: var(--text);
+        }
+        .btn-icon:hover {
+            background: var(--accent-light);
+            border-color: var(--accent);
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            padding: 0.4rem;
+            border-radius: 50%;
+            transition: all var(--transition);
+            color: var(--text-secondary);
+        }
+        .theme-toggle:hover {
+            color: var(--accent-dark);
+            background: var(--accent-light);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text);
+            padding: 0.3rem;
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .page-section {
+            min-height: 100vh;
+            padding: calc(var(--nav-height) + 2rem) 2rem 3rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-section.full-width {
+            max-width: 100%;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-dark);
+            background: var(--accent-light);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+        }
+        [data-theme="dark"] .section-title {
+            color: #e0d8c0;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: calc(100vh - var(--nav-height));
+            padding-top: 0;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-family: var(--font-display);
+        }
+        [data-theme="dark"] .hero-content h1 {
+            color: #e8e0cc;
+        }
+        .hero-content .highlight {
+            color: var(--accent-dark);
+            position: relative;
+        }
+        [data-theme="dark"] .hero-content .highlight {
+            color: var(--accent);
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--navy), var(--accent), var(--teal));
+        }
+        .mini-ticker {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .mini-ticker .up {
+            color: var(--green);
+        }
+        .mini-ticker .down {
+            color: var(--red);
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+        .hero-stat {
+            background: var(--surface-alt);
+            border-radius: var(--radius);
+            padding: 0.9rem;
+            text-align: center;
+        }
+        .hero-stat .val {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        [data-theme="dark"] .hero-stat .val {
+            color: #d4c8a0;
+        }
+        .hero-stat .lbl {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── CARDS GRID ── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+        [data-theme="dark"] .card h3 {
+            color: #d4c8a0;
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ── TRADING DASHBOARD ── */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .chart-panel {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .chart-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .chart-panel-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        [data-theme="dark"] .chart-panel-header h3 {
+            color: #d4c8a0;
+        }
+        .chart-pair {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+            background: var(--accent-light);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+        }
+        .chart-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .chart-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .chart-change.up {
+            color: var(--green);
+        }
+        .chart-change.down {
+            color: var(--red);
+        }
+        canvas {
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+        }
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .charts-row canvas {
+            height: 200px;
+        }
+
+        /* ── WATCHLIST ── */
+        .watchlist-panel {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: calc(var(--nav-height) + 1rem);
+        }
+        .watchlist-panel h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        [data-theme="dark"] .watchlist-panel h3 {
+            color: #d4c8a0;
+        }
+        .watchlist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background var(--transition);
+            border-radius: 4px;
+            padding: 0.6rem 0.5rem;
+            margin: 0 -0.5rem;
+        }
+        .watchlist-item:hover {
+            background: var(--surface-alt);
+        }
+        .watchlist-item .pair {
+            font-weight: 600;
+        }
+        .watchlist-item .price {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .watchlist-item .change {
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .watchlist-item .remove-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1rem;
+            padding: 0.2rem;
+            border-radius: 50%;
+            transition: all var(--transition);
+        }
+        .watchlist-item .remove-btn:hover {
+            color: var(--red);
+            background: var(--red-light);
+        }
+        .watchlist-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+        .add-pair-row {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+        .add-pair-row select {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 0.85rem;
+        }
+        .add-pair-row .btn-sm {
+            flex-shrink: 0;
+        }
+
+        /* ── MODALS ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2rem;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            border: 1px solid var(--border);
+        }
+        .modal h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--navy);
+            font-family: var(--font-display);
+        }
+        [data-theme="dark"] .modal h2 {
+            color: #d4c8a0;
+        }
+        .modal .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .modal .form-group {
+            margin-bottom: 1rem;
+        }
+        .modal label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+        .modal input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: var(--font);
+            transition: border var(--transition);
+        }
+        .modal input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+        }
+        .modal .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color var(--transition);
+        }
+        .modal-close:hover {
+            color: var(--text);
+        }
+        .modal-switch {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .modal-switch a {
+            color: var(--accent-dark);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--navy);
+            color: #c5c8d0;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto 2rem;
+        }
+        .footer h4 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+        .footer a {
+            color: #a0a5b0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.4rem;
+            transition: color var(--transition);
+        }
+        .footer a:hover {
+            color: var(--accent);
+        }
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #6b7080;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.5rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* ── TOAST ── */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .toast {
+            background: var(--navy);
+            color: #fff;
+            padding: 0.8rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            animation: slideInRight 0.35s ease;
+            pointer-events: none;
+        }
+        @keyframes slideInRight {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .hero-card {
+                max-width: 100%;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .watchlist-panel {
+                position: static;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                padding: 1rem;
+                box-shadow: var(--shadow-lg);
+                gap: 0.3rem;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        @media (max-width: 600px) {
+            .page-section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .nav {
+                padding: 0 1rem;
+            }
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ── -->
+    <nav class="nav" id="navbar">
+        <a href="#home" class="nav-brand">
+            <div class="nav-brand-icon">HM</div>
+            Henry Monetary
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active" data-section="home">Home</a></li>
+            <li><a href="#about" data-section="about">About</a></li>
+            <li><a href="#markets" data-section="markets">Markets</a></li>
+            <li><a href="#research" data-section="research">Research</a></li>
+            <li><a href="#publications" data-section="publications">Publications</a></li>
+            <li><a href="#news" data-section="news">News</a></li>
+            <li><a href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">🌓</button>
+            <button class="btn btn-outline btn-sm" id="btnLogin">Log In</button>
+            <button class="btn btn-primary btn-sm" id="btnSignup">Sign Up</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- ── HOME / LANDING ── -->
+    <section class="page-section" id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="section-tag">Est. 2008 · Monetary Research Institute</span>
+                <h1>Advancing <span class="highlight">Monetary Wisdom</span> for the Digital Age</h1>
+                <p>Henry Monetary is a premier financial research institution led by <strong>Dr. Jonathan Henry</strong>, specializing in monetary policy analysis, cryptocurrency markets, and quantitative financial modeling. We bridge academic rigor with real-world market intelligence.</p>
+                <div class="hero-buttons">
+                    <a href="#markets" class="btn btn-accent">📈 Live Markets</a>
+                    <a href="#research" class="btn btn-outline">📄 Research Papers</a>
+                    <a href="#contact" class="btn btn-outline">✉️ Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div style="font-weight:700;color:var(--navy);margin-bottom:0.5rem;">📊 Live Market Snapshot</div>
+                    <div class="mini-ticker"><span>BTC/USD</span><span class="up" id="tickerBtc">$67,842.50 ▲1.2%</span></div>
+                    <div class="mini-ticker"><span>ETH/USD</span><span class="up" id="tickerEth">$3,521.80 ▲0.8%</span></div>
+                    <div class="mini-ticker"><span>SOL/USD</span><span class="down" id="tickerSol">$142.30 ▼2.1%</span></div>
+                    <div class="mini-ticker"><span>XRP/USD</span><span class="up" id="tickerXrp">$0.634 ▲0.5%</span></div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><div class="val">$2.8T</div><div class="lbl">Total Market Cap</div></div>
+                        <div class="hero-stat"><div class="val">186+</div><div class="lbl">Research Papers</div></div>
+                        <div class="hero-stat"><div class="val">34</div><div class="lbl">Team Members</div></div>
+                        <div class="hero-stat"><div class="val">12K+</div><div class="lbl">Citations</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section class="page-section" id="about">
+        <div class="section-header">
+            <span class="section-tag">About Us</span>
+            <h2 class="section-title">Our Story & Mission</h2>
+            <p class="section-subtitle">Founded by Dr. Jonathan Henry, a former central bank economist turned digital asset researcher.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🎓</div>
+                <h3>Academic Roots</h3>
+                <p>Dr. Henry holds a PhD in Monetary Economics from LSE and spent 15 years at the Federal Reserve before founding the institution in 2008. His work on inflation dynamics is widely cited.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h3>Research Focus</h3>
+                <p>We investigate monetary transmission mechanisms, CBDC design, stablecoin regulation, and the intersection of traditional banking with decentralized finance (DeFi).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏆</div>
+                <h3>Awards & Recognition</h3>
+                <p>Recipient of the 2022 Hayek Prize for monetary research. Dr. Henry serves on the advisory boards of three G20 central bank digital currency initiatives.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Global Reach</h3>
+                <p>Collaborations with 40+ universities worldwide. Our market analysis is used by institutional investors managing over $500B in combined AUM.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>CV & Downloads</h3>
+                <p>Access Dr. Henry's full curriculum vitae, including publication list, speaking engagements, and professional service. <br><a href="#" style="color:var(--accent-dark);font-weight:600;">Download CV (PDF) →</a></p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Team & Students</h3>
+                <p>Meet our research fellows, PhD candidates, and visiting scholars. We actively mentor the next generation of monetary economists.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MARKETS / TRADING DASHBOARD ── -->
+    <section class="page-section full-width" id="markets" style="max-width:var(--max-width);padding-left:2rem;padding-right:2rem;">
+        <div class="section-header">
+            <span class="section-tag">Live Markets</span>
+            <h2 class="section-title">Trading Dashboard</h2>
+            <p class="section-subtitle">Real-time cryptocurrency charts, trading pairs, and your personalized watchlist.</p>
+        </div>
+        <div class="dashboard-grid">
+            <div>
+                <div class="chart-panel" style="margin-bottom:1rem;">
+                    <div class="chart-panel-header">
+                        <div>
+                            <h3>BTC/USD · Primary Chart</h3>
+                            <span class="chart-price" id="mainPrice">$67,842.50</span>
+                            <span class="chart-change up" id="mainChange">+1.24%</span>
+                        </div>
+                        <span class="chart-pair">🟠 Bitcoin</span>
+                    </div>
+                    <canvas id="mainChart"></canvas>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-panel">
+                        <div class="chart-panel-header">
+                            <h3>ETH/USD</h3>
+                            <span class="chart-change up" id="ethChange">+0.82%</span>
+                        </div>
+                        <canvas id="chartEth"></canvas>
+                    </div>
+                    <div class="chart-panel">
+                        <div class="chart-panel-header">
+                            <h3>SOL/USD</h3>
+                            <span class="chart-change down" id="solChange">-2.1%</span>
+                        </div>
+                        <canvas id="chartSol"></canvas>
+                    </div>
+                    <div class="chart-panel">
+                        <div class="chart-panel-header">
+                            <h3>XRP/USD</h3>
+                            <span class="chart-change up" id="xrpChange">+0.51%</span>
+                        </div>
+                        <canvas id="chartXrp"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="watchlist-panel" id="watchlistPanel">
+                <h3>⭐ Your Watchlist</h3>
+                <div id="watchlistItems">
+                    <div class="watchlist-empty">No pairs added yet.<br>Select from below to track.</div>
+                </div>
+                <div class="add-pair-row">
+                    <select id="pairSelect">
+                        <option value="">Add pair...</option>
+                        <option value="BTC/USD">BTC/USD</option>
+                        <option value="ETH/USD">ETH/USD</option>
+                        <option value="SOL/USD">SOL/USD</option>
+                        <option value="XRP/USD">XRP/USD</option>
+                        <option value="ADA/USD">ADA/USD</option>
+                        <option value="DOT/USD">DOT/USD</option>
+                        <option value="AVAX/USD">AVAX/USD</option>
+                        <option value="MATIC/USD">MATIC/USD</option>
+                    </select>
+                    <button class="btn btn-accent btn-sm" id="btnAddPair">+ Add</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── RESEARCH ── -->
+    <section class="page-section" id="research">
+        <div class="section-header">
+            <span class="section-tag">Research</span>
+            <h2 class="section-title">Current Projects & Themes</h2>
+            <p class="section-subtitle">Exploring the frontiers of monetary economics and digital finance.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🏦</div>
+                <h3>CBDC Architecture</h3>
+                <p>Designing privacy-preserving central bank digital currencies with tiered access models. Collaboration with ECB and Bank of England researchers.</p>
+                <span style="font-size:0.75rem;color:var(--accent-dark);font-weight:600;">Funding: NSF Grant #2024-MON-882</span>
+            </div>
+            <div class="card">
+                <div class="card-icon">📉</div>
+                <h3>Inflation Dynamics</h3>
+                <p>Machine learning models for inflation forecasting using alternative data sources including real-time payment systems and supply chain indicators.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔗</div>
+                <h3>DeFi & Stability</h3>
+                <p>Analyzing systemic risk in decentralized lending protocols and the stability mechanisms of algorithmic stablecoins post-2022.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Cross-Border Flows</h3>
+                <p>Mapping crypto-driven capital flows and their impact on emerging market monetary sovereignty. Field studies in 12 countries.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PUBLICATIONS ── -->
+    <section class="page-section" id="publications">
+        <div class="section-header">
+            <span class="section-tag">Publications</span>
+            <h2 class="section-title">Selected Works</h2>
+            <p class="section-subtitle">Peer-reviewed articles, working papers, and policy briefs. <a href="#" style="color:var(--accent-dark);">Full list on Google Scholar →</a></p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Monetary Policy in the Age of Stablecoins</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted);">Journal of Monetary Economics, 2025</p>
+                <p>Examines how privately-issued stablecoins affect the transmission of central bank policy rates. <strong>Cited 340+ times.</strong></p>
+                <a href="#" style="color:var(--accent-dark);font-weight:600;font-size:0.85rem;">📄 Download PDF</a>
+            </div>
+            <div class="card">
+                <h3>CBDC Design Choices and Financial Stability</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted);">BIS Working Paper No. 1124, 2024</p>
+                <p>Co-authored with researchers from the BIS Innovation Hub. Analyzes tiered CBDC frameworks.</p>
+                <a href="#" style="color:var(--accent-dark);font-weight:600;font-size:0.85rem;">📄 Download PDF</a>
+            </div>
+            <div class="card">
+                <h3>The Crypto-Monetary Transmission Mechanism</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted);">American Economic Review, 2023</p>
+                <p>Introduces a novel framework for understanding how crypto asset prices interact with traditional monetary policy.</p>
+                <a href="#" style="color:var(--accent-dark);font-weight:600;font-size:0.85rem;">📄 Download PDF</a>
+            </div>
+            <div class="card">
+                <h3>Inflation Forecasting with Neural Networks</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted);">NBER Working Paper, 2024</p>
+                <p>Deep learning approaches outperform traditional Phillips Curve models in out-of-sample tests across 30 economies.</p>
+                <a href="#" style="color:var(--accent-dark);font-weight:600;font-size:0.85rem;">📄 Download PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── NEWS ── -->
+    <section class="page-section" id="news">
+        <div class="section-header">
+            <span class="section-tag">News & Updates</span>
+            <h2 class="section-title">Latest from Henry Monetary</h2>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <span style="font-size:0.75rem;color:var(--accent-dark);font-weight:700;">June 20, 2026</span>
+                <h3>Dr. Henry Testifies Before Senate Banking Committee</h3>
+                <p>Invited testimony on stablecoin regulation and the future of digital assets in the US financial system.</p>
+            </div>
+            <div class="card">
+                <span style="font-size:0.75rem;color:var(--accent-dark);font-weight:700;">May 8, 2026</span>
+                <h3>New Research Grant: $2.4M for CBDC Privacy Study</h3>
+                <p>The National Science Foundation awards Henry Monetary a major grant to develop privacy protocols for retail CBDCs.</p>
+            </div>
+            <div class="card">
+                <span style="font-size:0.75rem;color:var(--accent-dark);font-weight:700;">March 15, 2026</span>
+                <h3>Annual Conference Draws 800+ Attendees</h3>
+                <p>The 18th Henry Monetary Conference on Digital Currency brought together central bankers, academics, and industry leaders.</p>
+            </div>
+            <div class="card">
+                <span style="font-size:0.75rem;color:var(--accent-dark);font-weight:700;">January 4, 2026</span>
+                <h3>Welcoming Five New Research Fellows</h3>
+                <p>Our team expands with PhD graduates from MIT, Oxford, and UC Berkeley joining our monetary research group.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="page-section" id="contact">
+        <div class="section-header">
+            <span class="section-tag">Contact</span>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">We welcome inquiries from prospective students, collaborators, and press.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:800px;margin:0 auto;">
+            <div class="card">
+                <h3>📧 Email</h3>
+                <p>research@henrymonetary.org<br>dr.henry@henrymonetary.org</p>
+                <h3 style="margin-top:1rem;">📍 Office</h3>
+                <p>Henry Monetary Institution<br>1200 Monetary Avenue, Suite 400<br>Washington, DC 20005</p>
+                <h3 style="margin-top:1rem;">🔗 Profiles</h3>
+                <p>
+                    <a href="#" style="color:var(--accent-dark);">Google Scholar</a> ·
+                    <a href="#" style="color:var(--accent-dark);">ORCID</a> ·
+                    <a href="#" style="color:var(--accent-dark);">LinkedIn</a> ·
+                    <a href="#" style="color:var(--accent-dark);">GitHub</a>
+                </p>
+            </div>
+            <div class="card">
+                <h3>💬 Send a Message</h3>
+                <form id="contactForm" style="display:flex;flex-direction:column;gap:0.7rem;">
+                    <input type="text" placeholder="Your name" required style="padding:0.6rem;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-family:var(--font);">
+                    <input type="email" placeholder="Your email" required style="padding:0.6rem;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-family:var(--font);">
+                    <textarea rows="3" placeholder="Your message" style="padding:0.6rem;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-family:var(--font);resize:vertical;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>Henry Monetary</h4>
+                <p style="font-size:0.85rem;">Advancing monetary wisdom since 2008. Independent, rigorous, forward-looking.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a><a href="#about">About</a><a href="#markets">Markets</a><a href="#research">Research</a>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <a href="#">CV Download</a><a href="#">Google Scholar</a><a href="#">ORCID</a><a href="#publications">Publications</a>
+            </div>
+            <div>
+                <h4>Connect</h4>
+                <a href="#contact">Contact</a><a href="#">Twitter/X</a><a href="#">LinkedIn</a><a href="#">GitHub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Henry Monetary Financial Institution. All rights reserved. | Built with academic rigor.</div>
+    </footer>
+
+    <!-- ── LOGIN MODAL ── -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" id="closeLogin">✕</button>
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Log in to your Henry Monetary account</p>
+            <form id="loginForm">
+                <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" required></div>
+                <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" required minlength="6"></div>
+                <button type="submit" class="btn btn-primary">Log In</button>
+            </form>
+            <p class="modal-switch">Don't have an account? <a id="switchToSignup">Sign up here</a></p>
+        </div>
+    </div>
+
+    <!-- ── SIGNUP MODAL ── -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <button class="modal-close" id="closeSignup">✕</button>
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Henry Monetary for exclusive research and market insights</p>
+            <form id="signupForm">
+                <div class="form-group"><label>Full Name</label><input type="text" placeholder="Dr. Jane Smith" required></div>
+                <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" required></div>
+                <div class="form-group"><label>Password</label><input type="password" placeholder="Min. 6 characters" required minlength="6"></div>
+                <button type="submit" class="btn btn-accent">Create Account</button>
+            </form>
+            <p class="modal-switch">Already have an account? <a id="switchToLogin">Log in here</a></p>
+        </div>
+    </div>
+
+    <!-- ── TOAST CONTAINER ── -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        (function() {
+            // ── DOM REFS ──
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const themeToggle = document.getElementById('themeToggle');
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            const btnLogin = document.getElementById('btnLogin');
+            const btnSignup = document.getElementById('btnSignup');
+            const closeLogin = document.getElementById('closeLogin');
+            const closeSignup = document.getElementById('closeSignup');
+            const switchToSignup = document.getElementById('switchToSignup');
+            const switchToLogin = document.getElementById('switchToLogin');
+            const toastContainer = document.getElementById('toastContainer');
+            const watchlistItems = document.getElementById('watchlistItems');
+            const pairSelect = document.getElementById('pairSelect');
+            const btnAddPair = document.getElementById('btnAddPair');
+            const contactForm = document.getElementById('contactForm');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+
+            // ── STATE ──
+            let watchlist = JSON.parse(localStorage.getItem('hm_watchlist') || '[]');
+            let isLoggedIn = localStorage.getItem('hm_loggedIn') === 'true';
+            let currentUser = localStorage.getItem('hm_user') || '';
+
+            // ── MARKET DATA SIMULATION ──
+            const pairs = {
+                'BTC/USD': { price: 67842.50, change: 1.24, history: [], color: '#f7931a' },
+                'ETH/USD': { price: 3521.80, change: 0.82, history: [], color: '#627eea' },
+                'SOL/USD': { price: 142.30, change: -2.10, history: [], color: '#9945ff' },
+                'XRP/USD': { price: 0.634, change: 0.51, history: [], color: '#00aae4' },
+                'ADA/USD': { price: 0.452, change: -0.33, history: [], color: '#0033ad' },
+                'DOT/USD': { price: 6.84, change: 1.15, history: [], color: '#e6007a' },
+                'AVAX/USD': { price: 28.50, change: -1.40, history: [], color: '#e84142' },
+                'MATIC/USD': { price: 0.512, change: 0.28, history: [], color: '#8247e5' },
+            };
+
+            // Initialize history for each pair
+            Object.keys(pairs).forEach(key => {
+                const p = pairs[key];
+                for (let i = 0; i < 120; i++) {
+                    p.history.push(p.price + (Math.random() - 0.5) * p.price * 0.02);
+                }
+                p.history.push(p.price);
+            });
+
+            function updatePrices() {
+                Object.keys(pairs).forEach(key => {
+                    const p = pairs[key];
+                    const volatility = key.includes('BTC') ? 0.0008 : key.includes('ETH') ? 0.0012 : 0.0025;
+                    const change = (Math.random() - 0.48) * volatility * p.price;
+                    p.price = Math.max(p.price * 0.0001, p.price + change);
+                    p.change = ((change / (p.price - change)) * 100);
+                    p.history.push(p.price);
+                    if (p.history.length > 200) p.history.shift();
+                });
+                updateTickerDisplay();
+                updateWatchlistDisplay();
+                if (document.getElementById('markets').classList.contains('visible') || document.getElementById(
+                        'home').classList.contains('visible')) {
+                    drawAllCharts();
+                }
+            }
+
+            function updateTickerDisplay() {
+                const fmt = (v, d) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+                document.getElementById('tickerBtc').innerHTML =
+                    `${fmt(pairs['BTC/USD'].price,2)} ${pairs['BTC/USD'].change>=0?'▲':'▼'}${Math.abs(pairs['BTC/USD'].change).toFixed(1)}%`;
+                document.getElementById('tickerBtc').className = pairs['BTC/USD'].change >= 0 ? 'up' : 'down';
+                document.getElementById('tickerEth').innerHTML =
+                    `${fmt(pairs['ETH/USD'].price,2)} ${pairs['ETH/USD'].change>=0?'▲':'▼'}${Math.abs(pairs['ETH/USD'].change).toFixed(1)}%`;
+                document.getElementById('tickerEth').className = pairs['ETH/USD'].change >= 0 ? 'up' : 'down';
+                document.getElementById('tickerSol').innerHTML =
+                    `${fmt(pairs['SOL/USD'].price,2)} ${pairs['SOL/USD'].change>=0?'▲':'▼'}${Math.abs(pairs['SOL/USD'].change).toFixed(1)}%`;
+                document.getElementById('tickerSol').className = pairs['SOL/USD'].change >= 0 ? 'up' : 'down';
+                document.getElementById('tickerXrp').innerHTML =
+                    `${fmt(pairs['XRP/USD'].price,4)} ${pairs['XRP/USD'].change>=0?'▲':'▼'}${Math.abs(pairs['XRP/USD'].change).toFixed(1)}%`;
+                document.getElementById('tickerXrp').className = pairs['XRP/USD'].change >= 0 ? 'up' : 'down';
+                document.getElementById('mainPrice').textContent = fmt(pairs['BTC/USD'].price, 2);
+                const mc = document.getElementById('mainChange');
+                mc.textContent = (pairs['BTC/USD'].change >= 0 ? '+' : '') + pairs['BTC/USD'].change.toFixed(2) + '%';
+                mc.className = 'chart-change ' + (pairs['BTC/USD'].change >= 0 ? 'up' : 'down');
+                document.getElementById('ethChange').textContent = (pairs['ETH/USD'].change >= 0 ? '+' : '') + pairs[
+                    'ETH/USD'].change.toFixed(2) + '%';
+                document.getElementById('ethChange').className = 'chart-change ' + (pairs['ETH/USD'].change >= 0 ? 'up' :
+                    'down');
+                document.getElementById('solChange').textContent = (pairs['SOL/USD'].change >= 0 ? '+' : '') + pairs[
+                    'SOL/USD'].change.toFixed(2) + '%';
+                document.getElementById('solChange').className = 'chart-change ' + (pairs['SOL/USD'].change >= 0 ? 'up' :
+                    'down');
+                document.getElementById('xrpChange').textContent = (pairs['XRP/USD'].change >= 0 ? '+' : '') + pairs[
+                    'XRP/USD'].change.toFixed(2) + '%';
+                document.getElementById('xrpChange').className = 'chart-change ' + (pairs['XRP/USD'].change >= 0 ? 'up' :
+                    'down');
+            }
+
+            // ── CANVAS CHART DRAWING ──
+            function drawChart(canvasId, data, color, label) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                const w = rect.width;
+                const h = canvas.height || 280;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                canvas.style.height = h + 'px';
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, w, h);
+
+                if (data.length < 2) return;
+                const min = Math.min(...data) * 0.998;
+                const max = Math.max(...data) * 1.002;
+                const range = max - min || 1;
+                const padding = { top: 20, right: 20, bottom: 30, left: 55 };
+                const pw = w - padding.left - padding.right;
+                const ph = h - padding.top - padding.bottom;
+
+                // Grid lines
+                ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border-light').trim() ||
+                    '#e5e4e0';
+                ctx.lineWidth = 0.5;
+                const gridLines = 5;
+                for (let i = 0; i <= gridLines; i++) {
+                    const y = padding.top + (ph / gridLines) * i;
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, y);
+                    ctx.lineTo(w - padding.right, y);
+                    ctx.stroke();
+                    const val = max - (range / gridLines) * i;
+                    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() ||
+                        '#8b8f98';
+                    ctx.font = '10px system-ui';
+                    ctx.textAlign = 'right';
+                    ctx.fillText('$' + val.toFixed(val < 1 ? 4 : 2), padding.left - 8, y + 3);
+                }
+
+                // Line
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.lineJoin = 'round';
+                const stepX = pw / (data.length - 1);
+                data.forEach((v, i) => {
+                    const x = padding.left + stepX * i;
+                    const y = padding.top + ph - ((v - min) / range) * ph;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                // Gradient fill
+                const gradient = ctx.createLinearGradient(0, padding.top, 0, h - padding.bottom);
+                gradient.addColorStop(0, color + '40');
+                gradient.addColorStop(1, color + '05');
+                ctx.lineTo(padding.left + stepX * (data.length - 1), h - padding.bottom);
+                ctx.lineTo(padding.left, h - padding.bottom);
+                ctx.closePath();
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                // Dot at end
+                const lastX = padding.left + stepX * (data.length - 1);
+                const lastY = padding.top + ph - ((data[data.length - 1] - min) / range) * ph;
+                ctx.beginPath();
+                ctx.arc(lastX, lastY, 4, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            function drawAllCharts() {
+                drawChart('mainChart', pairs['BTC/USD'].history, pairs['BTC/USD'].color, 'BTC/USD');
+                drawChart('chartEth', pairs['ETH/USD'].history, pairs['ETH/USD'].color, 'ETH/USD');
+                drawChart('chartSol', pairs['SOL/USD'].history, pairs['SOL/USD'].color, 'SOL/USD');
+                drawChart('chartXrp', pairs['XRP/USD'].history, pairs['XRP/USD'].color, 'XRP/USD');
+            }
+
+            // ── WATCHLIST ──
+            function updateWatchlistDisplay() {
+                if (watchlist.length === 0) {
+                    watchlistItems.innerHTML =
+                        '<div class="watchlist-empty">No pairs added yet.<br>Select from below to track.</div>';
+                } else {
+                    watchlistItems.innerHTML = watchlist.map(pair => {
+                        const p = pairs[pair];
+                        if (!p) return '';
+                        const fmt = (v, d) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: d,
+                            maximumFractionDigits: d });
+                        const dec = pair.includes('XRP') || pair.includes('ADA') || pair.includes('MATIC') ? 4 : 2;
+                        return `
+                    <div class="watchlist-item">
+                      <span class="pair">${pair}</span>
+                      <span class="price">${fmt(p.price, dec)}</span>
+                      <span class="change ${p.change>=0?'up':'down'}">${p.change>=0?'+':''}${p.change.toFixed(2)}%</span>
+                      <button class="remove-btn" data-pair="${pair}" title="Remove">✕</button>
+                    </div>`;
+                    }).join('');
+                    // Add remove listeners
+                    watchlistItems.querySelectorAll('.remove-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const pair = e.target.dataset.pair;
+                            watchlist = watchlist.filter(p => p !== pair);
+                            saveWatchlist();
+                            updateWatchlistDisplay();
+                            showToast(`Removed ${pair} from watchlist`);
+                        });
+                    });
+                }
+            }
+
+            function saveWatchlist() {
+                localStorage.setItem('hm_watchlist', JSON.stringify(watchlist));
+            }
+
+            btnAddPair.addEventListener('click', () => {
+                const pair = pairSelect.value;
+                if (!pair) return;
+                if (watchlist.includes(pair)) {
+                    showToast('Pair already in watchlist!');
+                    return;
+                }
+                watchlist.push(pair);
+                saveWatchlist();
+                updateWatchlistDisplay();
+                pairSelect.value = '';
+                showToast(`Added ${pair} to watchlist ✓`);
+            });
+
+            // ── TOAST ──
+            function showToast(msg) {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.textContent = msg;
+                toastContainer.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(120%)';
+                    toast.style.transition = 'all 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2500);
+            }
+
+            // ── MODALS ──
+            function openModal(modal) {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeAllModals() {
+                loginModal.classList.remove('open');
+                signupModal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            btnLogin.addEventListener('click', () => openModal(loginModal));
+            btnSignup.addEventListener('click', () => openModal(signupModal));
+            closeLogin.addEventListener('click', closeAllModals);
+            closeSignup.addEventListener('click', closeAllModals);
+            switchToSignup.addEventListener('click', () => { closeAllModals();
+                setTimeout(() => openModal(signupModal), 200); });
+            switchToLogin.addEventListener('click', () => { closeAllModals();
+                setTimeout(() => openModal(loginModal), 200); });
+
+            loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeAllModals(); });
+            signupModal.addEventListener('click', (e) => { if (e.target === signupModal) closeAllModals(); });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = loginForm.querySelector('input[type="email"]').value;
+                localStorage.setItem('hm_loggedIn', 'true');
+                localStorage.setItem('hm_user', email);
+                isLoggedIn = true;
+                currentUser = email;
+                closeAllModals();
+                showToast('Welcome back! You are now logged in.');
+                updateAuthUI();
+                loginForm.reset();
+            });
+
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = signupForm.querySelector('input[type="email"]').value;
+                localStorage.setItem('hm_loggedIn', 'true');
+                localStorage.setItem('hm_user', email);
+                isLoggedIn = true;
+                currentUser = email;
+                closeAllModals();
+                showToast('Account created successfully! Welcome aboard.');
+                updateAuthUI();
+                signupForm.reset();
+            });
+
+            function updateAuthUI() {
+                if (isLoggedIn) {
+                    btnLogin.textContent = '👤 ' + currentUser.split('@')[0];
+                    btnLogin.title = 'Logged in as ' + currentUser;
+                    btnSignup.textContent = 'Logout';
+                    btnSignup.classList.remove('btn-primary');
+                    btnSignup.classList.add('btn-outline');
+                    btnSignup.onclick = () => {
+                        localStorage.removeItem('hm_loggedIn');
+                        localStorage.removeItem('hm_user');
+                        isLoggedIn = false;
+                        currentUser = '';
+                        showToast('Logged out successfully.');
+                        updateAuthUI();
+                    };
+                } else {
+                    btnLogin.textContent = 'Log In';
+                    btnLogin.title = '';
+                    btnSignup.textContent = 'Sign Up';
+                    btnSignup.classList.add('btn-primary');
+                    btnSignup.classList.remove('btn-outline');
+                    btnSignup.onclick = () => openModal(signupModal);
+                }
+            }
+            updateAuthUI();
+
+            // ── CONTACT FORM ──
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('Message sent successfully! We\'ll respond within 48 hours.');
+                contactForm.reset();
+            });
+
+            // ── THEME ──
+            const savedTheme = localStorage.getItem('hm_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌓';
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('hm_theme', next);
+                themeToggle.textContent = next === 'dark' ? '☀️' : '🌓';
+                setTimeout(drawAllCharts, 100);
+            });
+
+            // ── SCROLL SPY & NAV ──
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+
+                const sections = document.querySelectorAll('.page-section');
+                const navAs = navLinks.querySelectorAll('a');
+                let currentSection = 'home';
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 120 && rect.bottom > 120) {
+                        currentSection = sec.id;
+                    }
+                });
+                navAs.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.dataset.section === currentSection) a.classList.add('active');
+                });
+
+                // Visibility for animations
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+                        sec.classList.add('visible');
+                    }
+                });
+            });
+
+            // Trigger initial visibility
+            setTimeout(() => {
+                document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('visible'));
+            }, 100);
+
+            // ── MOBILE MENU ──
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                mobileMenuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+            });
+            navLinks.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    mobileMenuBtn.textContent = '☰';
+                });
+            });
+
+            // ── RESIZE HANDLER ──
+            let resizeDebounce;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(() => {
+                    if (document.getElementById('markets').classList.contains('visible') || document
+                        .getElementById('home').classList.contains('visible')) {
+                        drawAllCharts();
+                    }
+                }, 200);
+            });
+
+            // ── KEYBOARD SHORTCUT ──
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeAllModals();
+            });
+
+            // ── INIT ──
+            updateWatchlistDisplay();
+            updateTickerDisplay();
+            updateAuthUI();
+            // Initial chart draw after a short delay to ensure canvas elements are rendered
+            setTimeout(drawAllCharts, 300);
+            // Update prices every 1.5 seconds
+            setInterval(updatePrices, 1500);
+            // Redraw charts periodically
+            setInterval(() => {
+                if (document.getElementById('markets').classList.contains('visible') || document.getElementById(
+                        'home').classList.contains('visible')) {
+                    drawAllCharts();
+                }
+            }, 2000);
+
+            console.log('🏦 Henry Monetary Financial Institution - Ready');
+            console.log('📊 Live charts active | 👥 Auth system ready | ⭐ Watchlist: ' + watchlist.length + ' pairs');
+            console.log('💡 Tip: Add pairs to your watchlist, toggle dark mode, and explore all pages!');
+        })();
+    </script>
+</body>
+</html>
